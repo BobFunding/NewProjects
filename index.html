@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <!-- Open Graph / Twitter Meta -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="SpaceFund — 데이터를 이해로 바꾸고, 성장으로 이어갑니다.">
+<meta property="og:description" content="사람을 이해하는 데이터 해석과 신뢰 가능한 자동화 실행. SpaceFund — Human-Centered · AI-Driven.">
+<meta property="og:site_name" content="SpaceFund">
+<meta property="og:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1200&auto=format&fit=crop">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 마케팅과 데이터 네트워크 비주얼">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SpaceFund — 데이터를 이해로 바꾸고, 성장으로 이어갑니다.">
+<meta name="twitter:description" content="사람을 이해하는 데이터 해석과 신뢰 가능한 자동화 실행. SpaceFund — Human-Centered · AI-Driven.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1200&auto=format&fit=crop">
+
+
+  <title>SpaceFund — 데이터를 이해로 바꾸고, 성장으로 이어갑니다.</title>
+  <meta name="description" content="사람을 이해하는 데이터 해석과 신뢰 가능한 자동화 실행. SpaceFund — Human-Centered · AI-Driven.">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily:{ pretendard:['Pretendard','system-ui','sans-serif'] } } }
+    }
+  </script>
+
+  <!-- Google Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+  <!-- App styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="font-pretendard bg-[var(--bg)] text-[var(--text)] overflow-x-hidden">
+
+  <!-- Header -->
+  <header id="siteHeader" class="sticky top-0 z-50 backdrop-blur border-b transition-shadow">
+    <div class="max-w-7xl mx-auto h-16 px-5 grid grid-cols-12 items-center">
+      <a href="#home" class="col-span-6 md:col-span-5 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)] grid place-items-center text-[var(--bg)] font-extrabold">SF</div>
+        <div class="leading-tight">
+          <span class="font-extrabold tracking-tight block">SpaceFund</span>
+          <small class="text-[11px] text-[var(--muted)]">Connect · Understand · Automate</small>
+        </div>
+      </a>
+      <nav class="hidden lg:flex col-span-4 justify-center gap-8 text-[15px]">
+        <a href="#about" class="navlink">회사소개</a>
+        <a href="#services" class="navlink">서비스</a>
+        <a href="#trust" class="navlink">신뢰</a>
+        <a href="#contact" class="navlink">상담</a>
+      </nav>
+      <div class="col-span-6 md:col-span-7 lg:col-span-3 flex justify-end items-center gap-2">
+        <button id="themeToggle" class="glass-btn h-9 w-9" title="모드 전환">
+          <span class="material-icons-outlined">dark_mode</span>
+        </button>
+        <a href="#contact" class="hidden md:inline-flex btn-primary">
+          <span class="material-icons-outlined mr-1 text-[18px]">chat</span>무료 상담
+        </a>
+        <button id="menuToggle" class="glass-btn h-9 w-9 lg:hidden" aria-label="모바일 메뉴">
+          <span class="material-icons-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile drawer -->
+    <div id="mobileNav" class="lg:hidden hidden border-t">
+      <nav class="max-w-7xl mx-auto px-5 py-4 grid gap-3 text-[15px]">
+        <a href="#about" class="py-2 border-b">회사소개</a>
+        <a href="#services" class="py-2 border-b">서비스</a>
+        <a href="#trust" class="py-2 border-b">신뢰</a>
+        <a href="#contact" class="py-2">상담</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero (3D 블루 데이터 인터페이스 영상 통합) -->
+  <section id="home" class="section relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-[var(--primary)/8] via-[var(--secondary)/8] to-transparent z-0"></div>
+
+    <div class="max-w-7xl mx-auto px-5 grid grid-cols-12 gap-8 items-center relative z-10">
+      <div class="col-span-12 lg:col-span-6">
+        <p class="eyebrow">Human-Centered · AI-Driven</p>
+        <h1 class="hero-title filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.25)]">
+          <span id="typeLine"></span><span class="cursor">|</span>
+        </h1>
+        <!-- ✅ UPDATED(가독성만 완화): 색을 투명도로 부드럽게 -->
+        <p class="mt-4 text-[17px] text-[rgba(45,45,55,0.9)] dark:text-[rgba(220,220,230,0.9)] max-w-xl leading-relaxed">
+        데이터를 이해의 언어로 바꾸고, 그 이해를 당신의 성장으로 이어갑니다.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#contact" class="btn-primary"><span class="material-icons-outlined mr-1 text-[18px]">chat</span>지금 상담받기</a>
+          <a href="#trust" class="btn-ghost">신뢰 살펴보기</a>
+        </div>
+      </div>
+
+<figure class="col-span-12 lg:col-span-6">
+  <div class="media-card reveal shadow-xl">
+    <!-- ✅ 기존 undefined 이미지 → 브랜드 톤에 맞는 AI 데이터 비주얼로 교체 -->
+    <img src="images/undefined_Image_for_marketing_.png"alt="AI 데이터 네트워크 시각화"
+         class="media object-cover rounded-lg brightness-[0.98] contrast-[1.08] saturate-[1.1]">
+
+    <!-- ✅ 오버레이 유지하되 은은한 브랜드톤 추가 -->
+    <div class="media-overlay opacity-30"
+         style="background:
+           radial-gradient(circle at 75% 25%, rgba(108,71,255,.25), transparent 60%),
+           radial-gradient(circle at 25% 85%, rgba(0,224,199,.25), transparent 60%),
+           linear-gradient(180deg, rgba(0,0,0,.2), transparent);">
+    </div>
+  </div>
+</figure>
+
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="max-w-7xl mx-auto px-5 grid grid-cols-12 gap-8 items-center">
+      <figure class="col-span-12 md:col-span-5">
+        <div class="card reveal">
+          <img src="https://unsplash.com/photos/5QgIuuBxKwM/download?force=true" alt="협업 이미지" class="thumb">
+        </div>
+      </figure>
+      <div class="col-span-12 md:col-span-7">
+        <h2 class="section-title">사람을 이해하고, 신뢰로 실행합니다</h2>
+        <p class="muted mt-2">
+          SpaceFund의 일은 효율이 아니라 <strong>이해</strong>에서 시작합니다. 이해가 신뢰를 만들고, 신뢰는 자동화와 함께 <strong>지속 가능한 성장</strong>으로 이어집니다.
+        </p>
+        <div class="grid grid-cols-12 gap-4 mt-6">
+          <article class="col-span-12 sm:col-span-4 info reveal">
+            <span class="material-icons-outlined icon">favorite</span>
+            <h3>Empathy</h3>
+            <p class="muted">사람을 중심에 두고, 숫자 뒤의 맥락을 봅니다.</p>
+          </article>
+          <article class="col-span-12 sm:col-span-4 info reveal">
+            <span class="material-icons-outlined icon">insights</span>
+            <h3>Insight</h3>
+            <p class="muted">의도를 해석하고, 경험으로 가설을 검증합니다.</p>
+          </article>
+          <article class="col-span-12 sm:col-span-4 info reveal">
+            <span class="material-icons-outlined icon">auto_awesome</span>
+            <h3>Automation</h3>
+            <p class="muted">반복을 줄이고, 더 중요한 대화에 집중합니다.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="section">
+    <div class="max-w-7xl mx-auto px-5">
+      <h2 class="section-title text-center">서비스</h2>
+      <p class="muted text-center">Performance · Creative · CRM · Data</p>
+      <div class="grid grid-cols-12 gap-6 mt-8">
+        <article class="col-span-12 md:col-span-6 xl:col-span-3 info hoverable reveal">
+          <h3 class="text-[var(--primary)] font-bold mb-1">Performance</h3>
+          <p class="muted">검색/SNS/디스플레이 · 예산 최적화 · 전환 리포팅</p>
+        </article>
+        <article class="col-span-12 md:col-span-6 xl:col-span-3 info hoverable reveal">
+          <h3 class="text-[var(--secondary)] font-bold mb-1">Creative</h3>
+          <p class="muted">UGC/숏폼 · 배너/카피 · 콘셉트 스프린트</p>
+        </article>
+        <article class="col-span-12 md:col-span-6 xl:col-span-3 info hoverable reveal">
+          <h3 class="text-[var(--accent)] font-bold mb-1">CRM</h3>
+          <p class="muted">세그먼트 · 트리거 · 여정 자동화 · 리텐션</p>
+        </article>
+        <article class="col-span-12 md:col-span-6 xl:col-span-3 info hoverable reveal">
+          <h3 class="font-bold mb-1">Data</h3>
+          <p class="muted">파이프라인 · 대시보드 · 서버사이드 태깅</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section id="trust" class="section">
+    <div class="max-w-7xl mx-auto px-5">
+      <h2 class="section-title text-center">신뢰</h2>
+      <p class="muted text-center">이해로 연결하고, 연결로 성장합니다.</p>
+      <div class="marquee card mt-6 reveal">
+        <div class="track">
+          <span class="pill">Client A</span><span class="pill">Client B</span><span class="pill">Client C</span>
+          <span class="pill">Client D</span><span class="pill">Client E</span><span class="pill">Client F</span>
+          <span class="pill">Client G</span><span class="pill">Client H</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 gap-6 mt-6">
+        <article class="col-span-12 md:col-span-6 xl:col-span-4 info reveal">
+          <div class="avatar">A</div><div class="font-semibold mb-1">리테일 본부장</div>
+          <p class="muted">“체류시간과 재구매에 집중하는 접근이 좋았습니다. 자동화 리포트로意思결정이 빨라졌어요.”</p>
+        </article>
+        <article class="col-span-12 md:col-span-6 xl:col-span-4 info reveal">
+          <div class="avatar">B</div><div class="font-semibold mb-1">SaaS 마케팅 리드</div>
+          <p class="muted">“예산 대비 성과가 명확했고 세그먼트 자동화가 리텐션을 올려주었습니다.”</p>
+        </article>
+        <article class="col-span-12 md:col-span-6 xl:col-span-4 info reveal">
+          <div class="avatar">C</div><div class="font-semibold mb-1">D2C 브랜드 대표</div>
+          <p class="muted">“광고/콘텐츠/CRM이 한 팀처럼 연결되어 정말 편했습니다.”</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact (중앙형 1컬럼 + 배경 이미지) -->
+  <section id="contact" class="section">
+    <div class="max-w-3xl mx-auto px-5">
+      <h2 class="section-title text-center">상담받기</h2>
+      <p class="muted text-center">당신의 이야기를 이해하는 순간, 성장의 경로가 보입니다.</p>
+
+      <div class="contact-visual reveal" aria-hidden="true">
+        <img src="https://unsplash.com/photos/rDEOVtE7vOs/download?force=true" alt="상담 장면" loading="lazy">
+      </div>
+
+      <form id="contactForm" class="form-card mt-6 reveal" novalidate>
+        <div class="field">
+          <span class="material-icons-outlined ico">person</span>
+          <input type="text" name="name" placeholder="성함" required />
+        </div>
+        <div class="field">
+          <span class="material-icons-outlined ico">call</span>
+          <input type="tel" name="phone" placeholder="연락처" required />
+        </div>
+        <div class="field">
+          <span class="material-icons-outlined ico">payments</span>
+          <input type="number" name="budget" placeholder="예산(원)" min="0" step="10000" required />
+        </div>
+        <div class="field">
+          <span class="material-icons-outlined ico">email</span>
+          <textarea name="message" placeholder="문의내용" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="submit">
+          <span class="material-icons-outlined mr-1 text-[20px]">send</span> 상담 요청 보내기
+        </button>
+        <p id="formStatus" class="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t">
+    <div class="h-px bg-gradient-to-r from-[var(--primary)/40] via-[var(--secondary)/40] to-[var(--accent)/40]"></div>
+    <div class="max-w-7xl mx-auto px-5 py-10 grid grid-cols-12 gap-6 items-start">
+      <div class="col-span-12 md:col-span-7">
+        <strong class="text-lg">SpaceFund</strong>
+        <p class="muted mt-2">우리는 데이터를 통해 사람을 이해하고, 그 이해로 당신의 성장을 자동화합니다.</p>
+      </div>
+      <nav class="col-span-6 md:col-span-3 text-sm space-y-2">
+        <a href="#about" class="block navlink">회사소개</a>
+        <a href="#services" class="block navlink">서비스</a>
+        <a href="#trust" class="block navlink">신뢰</a>
+        <a href="#contact" class="block navlink">상담</a>
+      </nav>
+      <div class="col-span-6 md:col-span-2 text-sm text-[var(--muted)] md:text-right">
+        <button id="backToTop" class="glass-btn px-3 py-2 inline-flex items-center gap-1">
+          <span class="material-icons-outlined text-[18px]">arrow_upward</span> 상단으로
+        </button>
+        <div class="mt-3">© 2025 SpaceFund. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Up/Down floating -->
+  <div id="scrollNav" class="scroll-nav">
+    <button data-dir="up" class="nav-btn"><span class="material-icons-outlined">expand_less</span></button>
+    <button data-dir="down" class="nav-btn"><span class="material-icons-outlined">expand_more</span></button>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

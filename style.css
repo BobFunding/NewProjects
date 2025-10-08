@@ -1,0 +1,181 @@
+/* ==== Brand & Theme ==== */
+:root{
+  --primary:#6C47FF;   /* 60% */
+  --secondary:#00E0C7; /* 30% */
+  --accent:#FFD66D;    /* 10% */
+
+  --bg:#ffffff;
+  --surface:#f7f8fb;
+  --border:#e5e7eb;
+  --text:#0b0d12;
+  --muted:#667085;
+}
+.dark:root, .dark body{
+  --bg:#0c0d10;
+  --surface:#121522cc;
+  --border:#1f2333;
+  --text:#eef2ff;
+  --muted:#a6aec2;
+}
+
+/* Base background (잔잔/브랜드톤) */
+body{
+  background:
+    radial-gradient(900px 540px at 85% -10%, rgba(108,71,255,.08), transparent 60%),
+    radial-gradient(780px 520px at 12% 110%, rgba(0,224,199,.06), transparent 60%),
+    var(--bg);
+}
+#siteHeader{ background: color-mix(in oklab, var(--bg) 84%, transparent); border-color: var(--border); }
+.border-t,.border-b{ border-color: var(--border); }
+.muted{ color: var(--muted); }
+
+/* Typography & rhythm */
+.eyebrow{ color:var(--primary); font-weight:800; letter-spacing:.18em; text-transform:uppercase; font-size:12px; }
+/* ✅ 가독성 보강: 텍스트 그림자 추가 (기존 규칙에 보강) */
+.hero-title{
+  font-weight:900; font-size:clamp(28px,5vw,44px); line-height:1.15;
+  text-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+/* ✅ 가독성 보강: 히어로 본문 대비/그림자 */
+#home .muted{
+  color: color-mix(in oklab, var(--text) 85%, var(--bg) 15%);
+  text-shadow: 0 1px 4px rgba(0,0,0,.25);
+}
+.cursor{ display:inline-block; width:1ch; animation:pulse .9s infinite alternate; }
+@keyframes pulse{ from{opacity:.35} to{opacity:1} }
+.section{ padding:96px 0; }
+.navlink{ color:inherit; } .navlink:hover{ color:var(--secondary); }
+
+/* Media (3D 인터페이스 영상) */
+.media-card{ position:relative; border-radius:16px; overflow:hidden; border:1px solid var(--border); }
+.media{ width:100%; height:100%; display:block; object-fit:cover; aspect-ratio: 4/3; filter:saturate(1.22) brightness(1.05); }
+/* ✅ 영상 노출 보강: 오버레이 투명도 낮춤 (.20→.10, .16→.08) */
+.media-overlay{
+  position:absolute; inset:0; pointer-events:none;
+  background: radial-gradient(40% 50% at 80% 10%, rgba(108,71,255,.10), transparent 60%),
+              radial-gradient(40% 50% at 20% 90%, rgba(0,224,199,.08), transparent 60%);
+  mix-blend-mode:soft-light;
+}
+
+/* Cards / Info modules */
+.card{ border:1px solid var(--border); background: var(--surface); border-radius:16px; overflow:hidden; }
+.thumb{ width:100%; height:100%; object-fit:cover; display:block; opacity:.98; }
+
+.info{
+  border:1px solid var(--border); background: var(--surface); border-radius:16px; padding:22px;
+  transition:transform .18s, box-shadow .18s, border-color .18s;
+}
+.info:hover{
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 10px 28px rgba(108,71,255,.16);
+  border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+}
+.icon{ display:grid; place-items:center; width:44px; height:44px; border-radius:12px; background: color-mix(in oklab, var(--bg) 40%, var(--text) 60% / 6%); color:var(--secondary); margin-bottom:8px; }
+.hoverable:hover h3{ filter: drop-shadow(0 0 8px color-mix(in oklab, var(--primary) 60%, transparent)); }
+
+/* Buttons */
+.btn-primary{
+  display:inline-flex; align-items:center; gap:8px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:var(--bg); padding:12px 16px; border-radius:12px; font-weight:800;
+  border:1px solid var(--border); transition:.2s; box-shadow:0 10px 24px color-mix(in oklab, var(--primary) 22%, transparent);
+}
+.btn-primary:hover{ transform: translateY(-1px); opacity:.95 }
+.btn-ghost{
+  display:inline-flex; align-items:center; gap:8px; padding:12px 16px; border-radius:12px;
+  border:1px solid var(--border); color:var(--text);
+}
+.glass-btn{
+  display:inline-grid; place-items:center; border:1px solid var(--border);
+  background: color-mix(in oklab, var(--bg) 72%, transparent); border-radius:12px; transition:.2s;
+}
+.glass-btn:hover{ transform: translateY(-1px) }
+
+/* Marquee */
+.marquee{ overflow:hidden; }
+.marquee .track{ display:flex; gap:12px; padding:18px; animation: slide 20s linear infinite; }
+.pill{ padding:.5rem .85rem; border-radius:999px; border:1px solid var(--border); background: color-mix(in oklab, var(--bg) 70%, var(--text) 30% / 6%); font-weight:700 }
+@keyframes slide{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* Contact — 중앙형 1컬럼 + 배경 이미지 */
+.contact-visual{
+  position:relative; height:160px; border-radius:16px; overflow:hidden;
+  border:1px solid var(--border); background: var(--surface);
+}
+.contact-visual img{ width:100%; height:100%; object-fit:cover; opacity:.55; filter:saturate(0.9); }
+
+.form-card{
+  display:grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap:12px;
+  border:1px solid var(--border); background: var(--surface); border-radius:18px; padding:20px;
+}
+.form-card .field{ grid-column: span 12 / span 12; position:relative; }
+@media(min-width:640px){
+  .form-card .field:nth-child(1), .form-card .field:nth-child(2){ grid-column: span 6 / span 6; }
+}
+.form-card input,.form-card textarea{
+  appearance:none; width:100%; height:48px; resize:vertical; min-height:48px;
+  padding:12px 14px 12px 46px; border-radius:12px; border:1px solid var(--border);
+  background: color-mix(in oklab, var(--bg) 86%, var(--text) 14% / 4%); color:var(--text); outline:none;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+  font: 600 14px/1.4 Pretendard, system-ui, sans-serif;
+}
+.form-card textarea{ height:96px; }
+.form-card input:hover,.form-card textarea:hover{ border-color: color-mix(in oklab, var(--border) 60%, var(--primary)); }
+.form-card input:focus,.form-card textarea:focus{
+  border-color: var(--primary); box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 24%, transparent);
+  background: color-mix(in oklab, var(--bg) 92%, var(--text) 8% / 2%);
+}
+.form-card .ico{ position:absolute; left:12px; top:50%; transform:translateY(-50%); opacity:.85; }
+.form-card .submit{
+  grid-column: span 12 / span 12; height:48px; border-radius:12px; border:1px solid var(--border);
+  background:linear-gradient(135deg,var(--primary),var(--secondary)); color:var(--bg); font-weight:800;
+  display:flex; align-items:center; justify-content:center; gap:8px; transition:.2s;
+}
+.form-card .submit:hover{ opacity:.95; transform: translateY(-1px) }
+.status{ font-size:13px; color:var(--muted); padding-left:4px; }
+
+/* Chat & Up/Down */
+.chatbox{ position:fixed; right:18px; bottom:18px; z-index:60; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+.fab{
+  width:56px;height:56px;border-radius:999px; border:1px solid var(--border);
+  background:linear-gradient(135deg,var(--primary),var(--secondary)); color:var(--bg);
+  display:grid; place-items:center; box-shadow:0 10px 30px rgba(108,71,255,.22); transition:.2s;
+}
+.fab:hover{ transform: translateY(-2px) }
+.panel{ width:320px; max-width:88vw; border:1px solid var(--border); border-radius:16px; overflow:hidden; background: var(--surface); backdrop-filter: blur(8px); }
+.head{ display:flex; align-items:center; gap:8px; padding:10px 12px; border-bottom:1px solid var(--border); }
+.body{ max-height:260px; overflow:auto; padding:12px; display:flex; flex-direction:column; gap:8px; }
+.body .bot{ align-self:flex-start; background: color-mix(in oklab, var(--bg) 72%, var(--text) 28% / 8%); border:1px solid var(--border); padding:10px 12px; border-radius:10px; }
+.body .me{ align-self:flex-end; background:linear-gradient(135deg,var(--primary),var(--secondary)); color:var(--bg); padding:10px 12px; border-radius:10px; }
+.inputbar{ display:flex; gap:8px; padding:10px; border-top:1px solid var(--border); background: color-mix(in oklab, var(--bg) 88%, transparent); }
+.inputbar input{ flex:1; border:1px solid var(--border); border-radius:10px; background: color-mix(in oklab, var(--bg) 96%, var(--text) 4% / 4%); color:var(--text); padding:10px 12px; }
+.inputbar button{ width:44px; border-radius:10px; border:1px solid var(--border); background: color-mix(in oklab, var(--bg) 90%, var(--text) 10% / 6%); color:var(--text); }
+
+.scroll-nav{ position:fixed; right:18px; bottom:92px; display:flex; flex-direction:column; gap:8px; z-index:55; }
+.nav-btn{
+  width:44px; height:44px; border-radius:12px; border:1px solid var(--border);
+  background: color-mix(in oklab, var(--bg) 86%, transparent); color:var(--text);
+  display:grid; place-items:center; transition:.2s;
+}
+.nav-btn:hover{ transform: translateY(-2px); box-shadow:0 6px 16px color-mix(in oklab, var(--primary) 28%, transparent); }
+
+/* Scrollbar */
+*{ scrollbar-width:thin; scrollbar-color: color-mix(in oklab, var(--text) 10%, transparent) transparent; }
+*::-webkit-scrollbar{ width:8px; height:8px; }
+*::-webkit-scrollbar-thumb{ background: color-mix(in oklab, var(--text) 10%, transparent); border-radius:8px; }
+
+/* Pretendard (눈누) */
+@font-face{
+  font-family:'Pretendard';
+  src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard-regular.woff2') format('woff2');
+  font-weight:400; font-display:swap;
+}
+@font-face{
+  font-family:'Pretendard';
+  src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard-bold.woff2') format('woff2');
+  font-weight:700; font-display:swap;
+}
+
+/* Reveal (섹션 공통) */
+.reveal{ opacity:0; transform: translateY(16px) scale(.985); }
+.reveal.in{ opacity:1; transform: translateY(0) scale(1); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.6,.2,1); }
